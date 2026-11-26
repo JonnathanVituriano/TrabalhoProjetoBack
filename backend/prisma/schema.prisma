@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusLocacao {
+  ATIVA
+  FINALIZADA
+}
+
+model Usuario {
+  id           Int       @id @default(autoincrement())
+  nome         String    @db.VarChar(120)
+  email        String    @unique @db.VarChar(150)
+  senha        String    @db.VarChar(255)
+  dataCadastro DateTime  @default(now()) @map("data_cadastro")
+  locacoes     Locacao[]
+
+  @@map("usuarios")
+}
+
+model Veiculo {
+  id          Int       @id @default(autoincrement())
+  marca       String    @db.VarChar(80)
+  modelo      String    @db.VarChar(80)
+  placa       String    @unique @db.VarChar(10)
+  ano         Int
+  valorDiaria Decimal   @map("valor_diaria") @db.Decimal(10, 2)
+  disponivel  Boolean   @default(true)
+  locacoes    Locacao[]
+
+  @@map("veiculos")
+}
+
+model Locacao {
+  id                    Int           @id @default(autoincrement())
+  usuarioId             Int           @map("usuario_id")
+  veiculoId             Int           @map("veiculo_id")
+  dataInicio            DateTime      @map("data_inicio")
+  dataPrevistaDevolucao DateTime      @map("data_prevista_devolucao")
+  dataEfetivaDevolucao  DateTime?     @map("data_efetiva_devolucao")
+  valorTotal            Decimal       @map("valor_total") @db.Decimal(10, 2)
+  status                StatusLocacao @default(ATIVA)
+  usuario               Usuario       @relation(fields: [usuarioId], references: [id])
+  veiculo               Veiculo       @relation(fields: [veiculoId], references: [id])
+
+  @@index([usuarioId])
+  @@index([veiculoId])
+  @@map("locacoes")
+}

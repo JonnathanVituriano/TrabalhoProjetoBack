@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/authform.tsx","./src/components/locacaoform.tsx","./src/components/locacaolist.tsx","./src/components/navbar.tsx","./src/components/veiculoform.tsx","./src/components/veiculolist.tsx","./src/services/api.ts","./src/types/index.ts"],"version":"5.9.3"}
