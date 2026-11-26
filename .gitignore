@@ -7,5 +7,6 @@ frontend/dist/
 backend/.env
 frontend/.env
 *.log
+*.tsbuildinfo
 .DS_Store
 respostas_manuscritas.txt
